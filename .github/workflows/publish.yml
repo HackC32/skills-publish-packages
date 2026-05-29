@@ -1,0 +1,65 @@
+name: Publish to Docker
+on:
+push:
+    branches:name: Publish to Docker
+
+        - mainon:
+
+        permissions:push:
+        packages: write
+
+            branches:contents: read
+
+                - mainjobs:
+
+                permissions:publish:
+
+                packages: write
+                    runs-on: ubuntu-latest
+                    contents: read
+                        steps:jobs:
+
+                            - name: Checkoutpublish:
+
+                                    uses: actions/checkout@v4    runs-on: ubuntu-latest
+                                        # Add your test steps here if needed...
+
+                                            steps:
+                                                - name: Docker meta    - name: Checkout
+                                                        id: meta
+
+                                                                uses: actions/checkout@v4        uses: docker/metadata-action@v5
+
+                                                                    # Add your test steps here if needed...
+                                                                            with:
+                                                                                - name: Docker meta
+                                                                                        images: ghcr.io/YOURNAME/publish-packages/game        id: meta
+                                                                                                tags: type=sha
+                                                                                                        uses: docker/metadata-action@v5
+                                                                                                            - name: Login to GHCR
+                                                                                                            
+                                                                                                                    with:        uses: docker/login-action@v3
+                                                                                                                            images: ghcr.io/YOURNAME/publish-packages/game
+                                                                                                                            
+                                                                                                                                    with:        tags: type=sha
+                                                                                                                                    
+                                                                                                                                            registry: ghcr.io
+                                                                                                                                                - name: Login to GHCR
+                                                                                                                                                        username: ${{ github.repository_owner }}
+                                                                                                                                                                uses: docker/login-action@v3        password: ${{ secrets.GITHUB_TOKEN }}
+                                                                                                                                                                        with:
+                                                                                                                                                                        
+                                                                                                                                                                            - name: Build container
+                                                                                                                                                                                    registry: ghcr.io        uses: docker/build-push-action@v5
+                                                                                                                                                                                    
+                                                                                                                                                                                            username: ${{ github.repository_owner }}
+                                                                                                                                                                                                    with:
+                                                                                                                                                                                                            password: ${{ secrets.GITHUB_TOKEN }}        context: .
+                                                                                                                                                                                                                - name: Build container
+                                                                                                                                                                                                                        push: true
+                                                                                                                                                                                                                        
+                                                                                                                                                                                                                                uses: docker/build-push-action@v5
+                                                                                                                                                                                                                                        tags: ${{ steps.meta.outputs.tags }}        with:
+                                                                                                                                                                                                                                                context: .
+                                                                                                                                                                                                                                                        push: true
+                                                                                                                                                                                                                                                                tags: ${{ steps.meta.outputs.tags }}
